@@ -2,7 +2,7 @@
   "now_title": "What am I up to?",
   "now_text": "Exploring engineering, looking for opportunities to learn from real people, and trying to make more things with my own hands.",
   "updated": "DEC 2026",
-  "contact_email": "",
+  "contact_email": "tivyabharaty1234@gmail.com",
   "design": {
     "background": "#dceafa",
     "ink": "#173d69",
@@ -10,5 +10,7 @@
     "highlight": "#f4c95d",
     "display_font": "Space Grotesk",
     "body_font": "DM Sans"
-  }
+  },
+  "linkedin_url": "https://www.linkedin.com/in/tivyabharaty-gunalan-a5136126b/",
+  "resume_url": "./uploads/resume.pdf"
 }
