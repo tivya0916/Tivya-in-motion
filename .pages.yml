@@ -136,3 +136,6 @@ content:
           - name: description
             label: Description
             type: text
+          - name: image
+            label: Cover image
+            type: image
