@@ -148,3 +148,82 @@ a.project-card:hover {
   font-weight: 700;
   letter-spacing: .08em;
 }
+
+
+/* Dedicated, larger Contact Me section */
+.contact-section {
+  margin: 34px 0 10px;
+  padding: 48px 38px 42px;
+  background: #dceafa;
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 #9dbdd8;
+}
+.contact-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.contact-heading h2 {
+  font-size: clamp(42px, 6vw, 66px);
+  margin: 12px 0;
+}
+.contact-heading h2 span { color: #d77e6e; }
+.contact-intro {
+  max-width: 570px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #45627b;
+}
+.contact-doodle {
+  font-size: 76px;
+  color: #477ca5;
+  transform: rotate(-12deg);
+  padding: 0 20px;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.contact-card {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.contact-card:hover { transform: translateY(-4px); }
+.contact-email { background: #fffdf6; }
+.contact-linkedin { background: #f8edc9; }
+.contact-resume { background: #f7e1e6; }
+.contact-label {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+.contact-card strong {
+  max-width: 100%;
+  padding-right: 18px;
+  font-size: clamp(16px, 1.7vw, 21px);
+  overflow-wrap: anywhere;
+}
+.contact-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  font-size: 22px;
+}
+@media(max-width:760px) {
+  .contact-section { padding: 34px 22px; }
+  .contact-links { grid-template-columns: 1fr; }
+  .contact-card { min-height: 120px; }
+  .contact-doodle { font-size: 48px; padding: 0; }
+}
