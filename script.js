@@ -96,55 +96,62 @@ function renderExperiences(items = []) {
 }
 
 async function loadSite() {
-  try {
-    const [projects, journal, thoughts, site, experiences] = await Promise.all([
-      loadJSON('./content/projects.json'),
-      loadJSON('./content/journal.json'),
-      loadJSON('./content/thoughts.json'),
-      loadJSON('./content/site.json'),
-      loadJSON('./content/experiences.json')
-    ]);
-    renderProjects(projects.projects);
-    renderJournal(journal.entries);
-    renderThoughts(thoughts.thoughts);
-    renderExperiences(experiences.experiences);
+  // Load each content file independently so one missing file cannot hide the
+  // rest of the homepage (projects, learning log, quotes, contact details, etc.).
+  const jobs = [
+    ['projects', './content/projects.json'],
+    ['journal', './content/journal.json'],
+    ['thoughts', './content/thoughts.json'],
+    ['site', './content/site.json'],
+    ['experiences', './content/experiences.json']
+  ];
+  const results = await Promise.allSettled(jobs.map(([, path]) => loadJSON(path)));
+  const data = {};
+  results.forEach((result, index) => {
+    const [key, path] = jobs[index];
+    if (result.status === 'fulfilled') {
+      data[key] = result.value;
+    } else {
+      console.error(`Could not load ${path}:`, result.reason);
+      const target = key === 'projects' ? document.getElementById('project-grid')
+        : key === 'journal' ? document.getElementById('journal-list')
+        : key === 'thoughts' ? document.getElementById('thought-grid')
+        : key === 'experiences' ? document.getElementById('experience-list') : null;
+      if (target) target.innerHTML = '<p class="loading-message">This section could not load just now. Please refresh in a moment.</p>';
+    }
+  });
 
-    if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
-    if (site.now_text) document.getElementById('now-text').textContent = site.now_text;
-    if (site.updated) document.getElementById('now-updated').textContent = `UPDATED: ${site.updated}`;
-    const contactLine = document.getElementById('contact-line');
+  if (data.projects) renderProjects(data.projects.projects || []);
+  if (data.journal) renderJournal(data.journal.entries || []);
+  if (data.thoughts) renderThoughts(data.thoughts.thoughts || []);
+  if (data.experiences) renderExperiences(data.experiences.experiences || []);
+
+  const site = data.site || {};
+  if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
+  if (site.now_text) document.getElementById('now-text').textContent = site.now_text;
+  if (site.updated) document.getElementById('now-updated').textContent = `UPDATED: ${site.updated}`;
+  const contactLine = document.getElementById('contact-line');
+  if (contactLine) {
     const contactLinks = [];
     if (site.contact_email) contactLinks.push(`<a href="mailto:${escapeHTML(site.contact_email)}">EMAIL</a>`);
     if (site.linkedin_url) contactLinks.push(`<a href="${escapeHTML(site.linkedin_url)}" target="_blank" rel="noopener noreferrer">LINKEDIN</a>`);
     if (site.resume_url) contactLinks.push(`<a href="${escapeHTML(assetURL(site.resume_url))}" target="_blank" rel="noopener noreferrer">RESUME ↗</a>`);
     contactLine.innerHTML = contactLinks.length ? `✦ SAY HELLO: ${contactLinks.join(' · ')}` : '✦ SAY HELLO SOMETIME';
-
-    // Apply dashboard design settings. Only accept six-digit hex colours and known fonts.
-    const design = site.design || {};
-    const root = document.documentElement;
-    const validHex = value => /^#[0-9a-fA-F]{6}$/.test(value || '');
-    const setColour = (key, value) => {
-      if (validHex(value)) root.style.setProperty(key, value);
-    };
-    setColour('--site-background', design.background);
-    setColour('--site-ink', design.ink);
-    setColour('--site-accent', design.accent);
-    setColour('--site-highlight', design.highlight);
-
-    const displayFonts = ['Space Grotesk', 'DM Sans', 'Playfair Display', 'Fraunces'];
-    const bodyFonts = ['DM Sans', 'Space Grotesk', 'Georgia', 'Arial'];
-    if (displayFonts.includes(design.display_font)) {
-      root.style.setProperty('--site-display-font', `'${design.display_font}', sans-serif`);
-    }
-    if (bodyFonts.includes(design.body_font)) {
-      root.style.setProperty('--site-body-font',
-        ['Georgia', 'Arial'].includes(design.body_font) ? design.body_font : `'${design.body_font}', sans-serif`);
-    }
-  } catch (error) {
-    console.error(error);
-    document.querySelectorAll('.loading-message').forEach(node => {
-      node.textContent = 'Content could not load just now. Please refresh in a moment.';
-    });
   }
+
+  // Apply dashboard design settings. Only accept six-digit hex colours and known fonts.
+  const design = site.design || {};
+  const root = document.documentElement;
+  const validHex = value => /^#[0-9a-fA-F]{6}$/.test(value || '');
+  const setColour = (key, value) => { if (validHex(value)) root.style.setProperty(key, value); };
+  setColour('--site-background', design.background);
+  setColour('--site-ink', design.ink);
+  setColour('--site-accent', design.accent);
+  setColour('--site-highlight', design.highlight);
+  const displayFonts = ['Space Grotesk', 'DM Sans', 'Playfair Display', 'Fraunces'];
+  const bodyFonts = ['DM Sans', 'Space Grotesk', 'Georgia', 'Arial'];
+  if (displayFonts.includes(design.display_font)) root.style.setProperty('--site-display-font', `'${design.display_font}', sans-serif`);
+  if (bodyFonts.includes(design.body_font)) root.style.setProperty('--site-body-font',
+    ['Georgia', 'Arial'].includes(design.body_font) ? design.body_font : `'${design.body_font}', sans-serif`);
 }
 loadSite();
