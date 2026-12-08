@@ -13,6 +13,13 @@ const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 
+// Make uploaded images work both on a custom domain and on GitHub project pages.
+function assetURL(path) {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  return path.startsWith('/') ? `.${path}` : path;
+}
+
 // Convert uploaded-media paths to work on GitHub Pages project sites
 // (for example /Tivya-in-motion/) as well as on a custom domain.
 function mediaURL(path) {
