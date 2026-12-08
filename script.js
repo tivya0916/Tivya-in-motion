@@ -112,12 +112,12 @@ async function loadSite() {
     if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
     if (site.now_text) document.getElementById('now-text').textContent = site.now_text;
     if (site.updated) document.getElementById('now-updated').textContent = `UPDATED: ${site.updated}`;
-    if (site.contact_email) {
-      document.getElementById('contact-line').innerHTML =
-        `✉ SAY HELLO: <a href="mailto:${escapeHTML(site.contact_email)}">${escapeHTML(site.contact_email)}</a>`;
-    } else {
-      document.getElementById('contact-line').textContent = '✦ SAY HELLO SOMETIME';
-    }
+    const contactLine = document.getElementById('contact-line');
+    const contactLinks = [];
+    if (site.contact_email) contactLinks.push(`<a href="mailto:${escapeHTML(site.contact_email)}">EMAIL</a>`);
+    if (site.linkedin_url) contactLinks.push(`<a href="${escapeHTML(site.linkedin_url)}" target="_blank" rel="noopener noreferrer">LINKEDIN</a>`);
+    if (site.resume_url) contactLinks.push(`<a href="${escapeHTML(assetURL(site.resume_url))}" target="_blank" rel="noopener noreferrer">RESUME ↗</a>`);
+    contactLine.innerHTML = contactLinks.length ? `✦ SAY HELLO: ${contactLinks.join(' · ')}` : '✦ SAY HELLO SOMETIME';
 
     // Apply dashboard design settings. Only accept six-digit hex colours and known fonts.
     const design = site.design || {};
