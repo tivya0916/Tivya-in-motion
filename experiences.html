@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9d9f2">
+  <meta name="description" content="Tivya's leadership and exchange experiences.">
+  <title>Leadership Experiences — Tivya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="top-strip">
+      <span>✦ PERSONAL WEB SPACE ✦ EST. 2026 ✦</span>
+      <span class="status"><i></i> currently figuring it out</span>
+    </div>
+    <header class="subpage-hero">
+      <p class="eyebrow">A LITTLE BIT OF THE WORLD OUTSIDE MY TABS</p>
+      <h1>Leadership<br><em>& experiences.</em></h1>
+      <p class="intro">Programs, communities, people and opportunities that have shaped the way I learn, lead and see the world.</p>
+      <a class="button button-dark" href="./index.html">← BACK TO HOME</a>
+    </header>
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="./index.html#about">ABOUT</a>
+      <a href="./index.html#lab">THE LAB</a>
+      <a href="./experiences.html" aria-current="page">LEADERSHIP EXPERIENCES</a>
+      <a href="./index.html#journal">LEARNING LOG</a>
+      <a href="./index.html#contact">CONTACT</a>
+    </nav>
+    <main class="experiences-page-main">
+      <section class="section experiences-section">
+        <p class="section-kicker">01 / THINGS I'VE BEEN PART OF</p>
+        <h2>Experiences &amp; milestones.</h2>
+        <p class="section-lead">A growing collection of exchanges, leadership roles, programmes and communities.</p>
+        <div class="experience-list" id="experience-list">
+          <p class="loading-message">Loading experiences...</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>MADE WITH CURIOSITY & A QUESTIONABLE NUMBER OF OPEN TABS.</span>
+      <span>© 2026 TIVYA <b>✳</b></span>
+      <a href="./index.html">BACK HOME ↑</a>
+    </footer>
+  </div>
+  <script>
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    async function loadExperiences() {
+      const list = document.getElementById('experience-list');
+      try {
+        const response = await fetch('./content/experiences.json', {cache:'no-store'});
+        if (!response.ok) throw new Error('Could not load experiences');
+        const data = await response.json();
+        const items = data.experiences || [];
+        list.innerHTML = items.length ? items.map((item,index) => `
+          <article class="experience-card">
+            <div class="experience-meta"><span>${escapeHTML(item.date || '')}</span><span>${escapeHTML(item.type || 'EXPERIENCE')}</span></div>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.description)}</p>
+            ${item.image ? `<img class="experience-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">` : ''}
+          </article>`).join('') : '<p class="loading-message">No experiences added yet. Add one from Pages CMS!</p>';
+      } catch(error) {
+        list.innerHTML = '<p class="loading-message">Could not load experiences. Please refresh in a moment.</p>';
+      }
+    }
+    loadExperiences();
+  </script>
+</body>
+</html>
