@@ -45,13 +45,14 @@ function renderProjects(items = []) {
     return;
   }
   grid.innerHTML = items.map((item, index) => `
-    <article class="project-card ${['project-blue','project-yellow','project-pink'][index % 3]}">
+    <a class="project-card ${['project-blue','project-yellow','project-pink'][index % 3]}" href="./project.html?project=${encodeURIComponent(item.slug || '')}">
       <div class="project-top"><span>PROJECT ${String(index + 1).padStart(3, '0')}</span><span class="project-icon">✳</span></div>
       ${item.image ? `<img class="project-image" src="${escapeHTML(mediaURL(item.image))}" alt="${escapeHTML(item.title)}">` : '<div class="project-illustration">✳</div>'}
       <h3>${escapeHTML(item.title)}</h3>
       <p class="project-description">${escapeHTML(item.description)}</p>
       <span class="tag">${escapeHTML(item.category || 'PROJECT')}</span>
-    </article>`).join('');
+      <span class="project-open">OPEN PROJECT →</span>
+    </a>`).join('');
 }
 
 function renderJournal(items = []) {
