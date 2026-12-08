@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achievements — Tivya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="top-strip"><span>✦ TIVYA / ACHIEVEMENTS ✦</span><a href="./index.html">← BACK HOME</a></div>
+    <main>
+      <section class="section">
+        <p class="section-kicker">MILESTONES & RECOGNITION</p>
+        <h1>Achievements<span class="title-star">✳</span></h1>
+        <p class="section-lead">A collection of competitions, awards, recognitions and milestones.</p>
+        <div id="achievement-list" class="project-grid"><p class="loading-message">Loading achievements...</p></div>
+      </section>
+    </main>
+  </div>
+  <script>
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  fetch('./content/achievements.json', {cache:'no-store'}).then(r => { if(!r.ok) throw new Error('Could not load achievements'); return r.json(); }).then(data => {
+    const entries = data.entries || [];
+    document.getElementById('achievement-list').innerHTML = entries.length ? entries.map((item,i) => `
+      <article class="project-card project-${['blue','yellow','pink'][i%3]}">
+        <div class="project-top"><span>ACHIEVEMENT ${String(i+1).padStart(3,'0')}</span><span class="project-icon">★</span></div>
+        ${item.image ? `<img class="project-image" src="${esc(item.image.startsWith('/') ? '.'+item.image : item.image)}" alt="${esc(item.title)}">` : ''}
+        <h3>${esc(item.title)}</h3>
+        <p class="project-description">${esc(item.description)}</p>
+        <span class="tag">${esc(item.organization || item.date || 'RECOGNITION')}</span>
+      </article>`).join('') : '<p>No achievements added yet.</p>';
+  }).catch(error => { console.error(error); document.getElementById('achievement-list').innerHTML='<p class="loading-message">Achievements could not load. Please refresh.</p>'; });
+  </script>
+</body>
+</html>
