@@ -1,17 +1,73 @@
-
-
 media:
   input: uploads
   output: /uploads
 
 content:
+  - name: projects
+    label: Experiment Zone Projects
+    type: file
+    path: content/projects.json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: URL slug (keep unique)
+            type: string
+          - name: title
+            label: Project title
+            type: string
+          - name: description
+            label: Short description
+            type: text
+          - name: category
+            label: Category / status
+            type: string
+          - name: image
+            label: Cover image
+            type: image
+  - name: project-journals
+    label: Project Entry Logs
+    type: file
+    path: content/project-journals.json
+    fields:
+      - name: projects
+        label: Project journals
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Project URL slug (must match project)
+            type: string
+          - name: entries
+            label: Entries
+            type: object
+            list: true
+            fields:
+              - name: date
+                label: Date
+                type: string
+              - name: title
+                label: Entry title
+                type: string
+              - name: description
+                label: What happened / what I learned
+                type: text
+              - name: status
+                label: Status
+                type: string
+              - name: image
+                label: Photo
+                type: image
   - name: journal
-    label: Learning Journal
+    label: General Learning Log
     type: file
     path: content/journal.json
     fields:
       - name: entries
-        label: Journal Entries
+        label: Learning Notes
         type: object
         list: true
         fields:
@@ -19,10 +75,10 @@ content:
             label: Date
             type: string
           - name: title
-            label: Title
+            label: Topic
             type: string
           - name: description
-            label: Description
+            label: What I learned
             type: text
           - name: status
             label: Status
@@ -30,7 +86,6 @@ content:
           - name: image
             label: Image
             type: image
-            
   - name: achievements
     label: Achievements
     type: file
@@ -59,4 +114,3 @@ content:
           - name: image
             label: Image
             type: image
-
