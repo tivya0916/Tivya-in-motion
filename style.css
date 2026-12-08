@@ -114,3 +114,18 @@ a, .section-kicker, .project-top, .log-date, .log-state {
 .experience-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted)}
 .experience-card h3{font-size:22px;margin:14px 0 8px}
 .experience-card p{max-width:780px;line-height:1.7;margin:0}
+
+
+/* Uploaded photos in learning journal entries */
+.journal-image {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 360px;
+  object-fit: cover;
+  border: 1px solid var(--site-accent, #315a83);
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+.log-content {
+  min-width: 0;
+}
