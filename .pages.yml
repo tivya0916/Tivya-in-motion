@@ -1,4 +1,9 @@
 
+
+media:
+  input: uploads
+  output: /uploads
+
 content:
   - name: journal
     label: Learning Journal
