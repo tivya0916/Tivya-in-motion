@@ -2,15 +2,17 @@
   "projects": [
     {
       "title": "Arduino experiments",
-      "description": "Small electronics experiments with an Arduino Uno \u2014 learning how sensors, inputs and outputs work together.",
+      "description": "Small electronics experiments with an Arduino Uno — learning how sensors, inputs and outputs work together.",
       "category": "ELECTRONICS / IN PROGRESS",
-      "image": ""
+      "image": "",
+      "slug": "arduino-experiments"
     },
     {
       "title": "Other Projects",
       "description": "A collection of things I build, explore and experiment with. This space will grow as I try new ideas and learn new skills.",
       "category": "EXPERIMENTS / IN PROGRESS",
-      "image": ""
+      "image": "",
+      "slug": "other-projects"
     }
   ]
 }
