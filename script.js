@@ -26,30 +26,12 @@ function renderProjects(items = []) {
     return;
   }
   grid.innerHTML = items.map((item, index) => `
-    <a class="project-card ${['project-blue','project-yellow','project-pink'][index % 3]}" href="project.html?project=${encodeURIComponent(item.slug || '')}">
+    <article class="project-card ${['project-blue','project-yellow','project-pink'][index % 3]}">
       <div class="project-top"><span>PROJECT ${String(index + 1).padStart(3, '0')}</span><span class="project-icon">✳</span></div>
       ${item.image ? `<img class="project-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">` : '<div class="project-illustration">✳</div>'}
       <h3>${escapeHTML(item.title)}</h3>
       <p class="project-description">${escapeHTML(item.description)}</p>
       <span class="tag">${escapeHTML(item.category || 'PROJECT')}</span>
-      <span class="project-open">OPEN PROJECT LOG ↗</span>
-    </a>`).join('');
-}
-
-function renderAchievements(items = []) {
-  const grid = document.getElementById('achievement-grid');
-  if (!grid) return;
-  if (!items.length) {
-    grid.innerHTML = '<p class="loading-message">No achievements added yet. This space is waiting for your milestones!</p>';
-    return;
-  }
-  grid.innerHTML = items.map((item, index) => `
-    <article class="achievement-card ${['achievement-blue','achievement-yellow','achievement-pink'][index % 3]}">
-      <div class="achievement-top"><span>MILESTONE ${String(index + 1).padStart(3, '0')}</span><span>✦</span></div>
-      ${item.image ? `<img class="achievement-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title || 'Achievement image')}" loading="lazy">` : '<div class="achievement-illustration">✦</div>'}
-      <div class="achievement-meta">${escapeHTML(item.date || '')}${item.organization ? ` · ${escapeHTML(item.organization)}` : ''}</div>
-      <h3>${escapeHTML(item.title || 'Achievement')}</h3>
-      <p>${escapeHTML(item.description || '')}</p>
     </article>`).join('');
 }
 
@@ -77,19 +59,35 @@ function renderThoughts(items = []) {
     <blockquote>${escapeHTML(item.text)}<cite>${escapeHTML(item.note || 'NOTE TO SELF')}</cite></blockquote>`).join('');
 }
 
+
+function renderExperiences(items = []) {
+  const list = document.getElementById('experience-list');
+  if (!list) return;
+  if (!items.length) {
+    list.innerHTML = '<p class="loading-message">No experiences added yet. Add one from the dashboard!</p>';
+    return;
+  }
+  list.innerHTML = items.map(item => `
+    <article class="experience-card">
+      <div class="experience-meta"><span>${escapeHTML(item.date || '')}</span><span>${escapeHTML(item.type || 'EXPERIENCE')}</span></div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.description)}</p>
+    </article>`).join('');
+}
+
 async function loadSite() {
   try {
-    const [projects, journal, thoughts, site, achievements] = await Promise.all([
+    const [projects, journal, thoughts, site, experiences] = await Promise.all([
       loadJSON('/content/projects.json'),
       loadJSON('/content/journal.json'),
       loadJSON('/content/thoughts.json'),
       loadJSON('/content/site.json'),
-      loadJSON('/content/achievements.json')
+      loadJSON('/content/experiences.json')
     ]);
     renderProjects(projects.projects);
     renderJournal(journal.entries);
     renderThoughts(thoughts.thoughts);
-    renderAchievements(achievements.entries);
+    renderExperiences(experiences.experiences);
 
     if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
     if (site.now_text) document.getElementById('now-text').textContent = site.now_text;

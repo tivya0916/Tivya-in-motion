@@ -67,11 +67,49 @@ collections:
               - { label: "What I learned", name: "description", widget: "text" }
               - { label: "Status", name: "status", widget: "string", hint: "Example: LEARNING, DONE, EXPLORING" }
 
-  - name: "thoughts"
-    label: "Random Thoughts"
+
+  - name: "experiences"
+    label: "Leadership & Experiences"
     files:
-      - name: "thoughts"
-        label: "Thought collection"
+      - name: "experiences"
+        label: "Experience entries"
+        file: "content/experiences.json"
+        format: "json"
+        fields:
+          - label: "Experiences"
+            name: "experiences"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Date / period", name: "date", widget: "string", hint: "Example: JAN — JUN 2024" }
+              - { label: "Experience title", name: "title", widget: "string" }
+              - { label: "Type", name: "type", widget: "string", hint: "Example: INTERNATIONAL EXCHANGE" }
+              - { label: "What I did / learned", name: "description", widget: "text" }
+
+  - name: "thoughts"
+    label: "Random Quotes"
+    files:
+    
+  - name: "experiences"
+    label: "Leadership & Experiences"
+    files:
+      - name: "experiences"
+        label: "Experience entries"
+        file: "content/experiences.json"
+        format: "json"
+        fields:
+          - label: "Experiences"
+            name: "experiences"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Date / period", name: "date", widget: "string", hint: "Example: JAN — JUN 2024" }
+              - { label: "Experience title", name: "title", widget: "string" }
+              - { label: "Type", name: "type", widget: "string", hint: "Example: INTERNATIONAL EXCHANGE" }
+              - { label: "What I did / learned", name: "description", widget: "text" }
+
+  - name: "thoughts"
+        label: "Quote collection"
         file: "content/thoughts.json"
         format: "json"
         fields:
@@ -80,5 +118,5 @@ collections:
             widget: "list"
             summary: "{{fields.text}}"
             fields:
-              - { label: "Thought", name: "text", widget: "text" }
-              - { label: "Little label", name: "note", widget: "string", hint: "Example: NOTE TO SELF" }
+              - { label: "Quote", name: "text", widget: "text" }
+              - { label: "Attribution / little label", name: "note", widget: "string", hint: "Example: NOTE TO SELF" }

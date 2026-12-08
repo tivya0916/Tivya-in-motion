@@ -1,22 +1,28 @@
 {
   "entries": [
     {
-      "date": "01 \u2014 START HERE",
-      "title": "Electronics basics",
-      "description": "Voltage, current, resistance, components and how a circuit actually behaves.",
-      "status": "LEARNING"
+      "date": "01 \u2014 MECHANICAL BASICS",
+      "title": "Simple machines & mechanical advantage",
+      "description": "Explore levers, pulleys, wheels and axles, and inclined planes. The big question: how can a mechanism make a task easier by changing the force or distance involved?",
+      "status": "TO EXPLORE"
     },
     {
-      "date": "02 \u2014 NEXT UP",
-      "title": "Arduino & physical computing",
-      "description": "Getting comfortable with inputs, outputs, sensors and a little bit of code.",
-      "status": "ON DECK"
+      "date": "02 \u2014 MOTION",
+      "title": "Gears, speed & direction",
+      "description": "Learn how two meshing gears transfer rotation. Compare large and small gears, count teeth, and notice how the rotation direction and speed change.",
+      "status": "TO EXPLORE"
     },
     {
-      "date": "03 \u2014 CURIOUS ABOUT",
-      "title": "Robotics & automation",
-      "description": "How machines sense, move, make decisions and help people do things.",
-      "status": "EXPLORING"
+      "date": "03 \u2014 MECHANISMS",
+      "title": "Linkages, cams & automata",
+      "description": "Find out how rotating or sliding input motion can create a different movement. Look at crank-slider mechanisms, cams and simple cardboard automata.",
+      "status": "TO EXPLORE"
+    },
+    {
+      "date": "04 \u2014 STRUCTURES",
+      "title": "Forces, balance & structures",
+      "description": "Explore tension, compression and bending through simple paper structures. Compare triangles, beams and folded shapes, and learn why geometry matters.",
+      "status": "TO EXPLORE"
     }
   ]
 }

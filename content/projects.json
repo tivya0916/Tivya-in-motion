@@ -2,24 +2,15 @@
   "projects": [
     {
       "title": "Arduino experiments",
-      "description": "Learning how tiny circuits and components work, one connection at a time.",
+      "description": "Small electronics experiments with an Arduino Uno \u2014 learning how sensors, inputs and outputs work together.",
       "category": "ELECTRONICS / IN PROGRESS",
-      "image": "",
-      "slug": "arduino-experiments"
+      "image": ""
     },
     {
-      "title": "Mechanical things",
-      "description": "Exploring gears, movement, mechanisms and the satisfying logic of physical things.",
-      "category": "MECHANICAL / TO EXPLORE",
-      "image": "",
-      "slug": "mechanical-things"
-    },
-    {
-      "title": "Ideas for a better world",
-      "description": "Collecting possible projects around energy, sustainability and everyday problems.",
-      "category": "IDEA NOTEBOOK / BREWING",
-      "image": "",
-      "slug": "better-world-ideas"
+      "title": "Other Projects",
+      "description": "A collection of things I build, explore and experiment with. This space will grow as I try new ideas and learn new skills.",
+      "category": "EXPERIMENTS / IN PROGRESS",
+      "image": ""
     }
   ]
 }

@@ -54,3 +54,14 @@ Save and publish; the public website applies the settings automatically.
 The design settings change the main page background, text and heading/body fonts.
 A full layout redesign, new animations or moving sections still requires changing
 the website files.
+
+
+## Latest content updates
+
+- Removed the "Ideas for a better world" project card.
+- Replaced random thoughts with exactly two quotes.
+
+- The project card is titled **Other Projects**; the separate 'Ideas for a better world' card has been removed.
+- No resume is included in this version. A new resume can be added when supplied.
+
+- Added a separate **Leadership & Experiences** section, beginning with the Kennedy-Lugar Youth Exchange and Study (YES) Program entry. Add more experiences through the matching dashboard collection.
