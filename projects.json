@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "title": "Arduino experiments",
+      "description": "Learning how tiny circuits and components work, one connection at a time.",
+      "category": "ELECTRONICS / IN PROGRESS",
+      "image": ""
+    },
+    {
+      "title": "Mechanical things",
+      "description": "Exploring gears, movement, mechanisms and the satisfying logic of physical things.",
+      "category": "MECHANICAL / TO EXPLORE",
+      "image": ""
+    },
+    {
+      "title": "Ideas for a better world",
+      "description": "Collecting possible projects around energy, sustainability and everyday problems.",
+      "category": "IDEA NOTEBOOK / BREWING",
+      "image": ""
+    }
+  ]
+}

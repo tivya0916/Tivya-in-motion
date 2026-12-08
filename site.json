@@ -1,0 +1,14 @@
+{
+  "now_title": "What am I up to?",
+  "now_text": "Exploring engineering, looking for opportunities to learn from real people, and trying to make more things with my own hands.",
+  "updated": "DEC 2026",
+  "contact_email": "",
+  "design": {
+    "background": "#dceafa",
+    "ink": "#173d69",
+    "accent": "#315a83",
+    "highlight": "#f4c95d",
+    "display_font": "Space Grotesk",
+    "body_font": "DM Sans"
+  }
+}

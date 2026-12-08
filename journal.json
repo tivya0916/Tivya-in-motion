@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "date": "01 \u2014 START HERE",
+      "title": "Electronics basics",
+      "description": "Voltage, current, resistance, components and how a circuit actually behaves.",
+      "status": "LEARNING"
+    },
+    {
+      "date": "02 \u2014 NEXT UP",
+      "title": "Arduino & physical computing",
+      "description": "Getting comfortable with inputs, outputs, sensors and a little bit of code.",
+      "status": "ON DECK"
+    },
+    {
+      "date": "03 \u2014 CURIOUS ABOUT",
+      "title": "Robotics & automation",
+      "description": "How machines sense, move, make decisions and help people do things.",
+      "status": "EXPLORING"
+    }
+  ]
+}
