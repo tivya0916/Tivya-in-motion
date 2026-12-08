@@ -1,0 +1,24 @@
+
+content:
+  - name: journal
+    label: Learning Journal
+    type: file
+    path: content/journal.json
+    fields:
+      - name: entries
+        label: Journal Entries
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: status
+            label: Status
+            type: string
