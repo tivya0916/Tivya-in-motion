@@ -40,6 +40,7 @@ async function loadJSON(path) {
 
 function renderProjects(items = []) {
   const grid = document.getElementById('project-grid');
+  if (!grid) return;
   if (!items.length) {
     grid.innerHTML = '<p class="loading-message">No projects published yet. Add your first one in the admin dashboard!</p>';
     return;
@@ -57,6 +58,7 @@ function renderProjects(items = []) {
 
 function renderJournal(items = []) {
   const list = document.getElementById('journal-list');
+  if (!list) return; // The homepage links to the dedicated Learning Log page.
   if (!items.length) {
     list.innerHTML = '<p class="loading-message">No learning notes yet. Add one from the dashboard!</p>';
     return;
@@ -71,6 +73,7 @@ function renderJournal(items = []) {
 
 function renderThoughts(items = []) {
   const grid = document.getElementById('thought-grid');
+  if (!grid) return;
   if (!items.length) {
     grid.innerHTML = '<p class="loading-message">No thoughts posted yet. Add one whenever you feel like it.</p>';
     return;
@@ -127,9 +130,12 @@ async function loadSite() {
   if (data.experiences) renderExperiences(data.experiences.experiences || []);
 
   const site = data.site || {};
-  if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
-  if (site.now_text) document.getElementById('now-text').textContent = site.now_text;
-  if (site.updated) document.getElementById('now-updated').textContent = `UPDATED: ${site.updated}`;
+  const nowTitle = document.getElementById('now-title');
+  const nowText = document.getElementById('now-text');
+  const nowUpdated = document.getElementById('now-updated');
+  if (site.now_title && nowTitle) nowTitle.textContent = site.now_title;
+  if (site.now_text && nowText) nowText.textContent = site.now_text;
+  if (site.updated && nowUpdated) nowUpdated.textContent = `UPDATED: ${site.updated}`;
   const contactLine = document.getElementById('contact-line');
   if (contactLine) {
     const contactLinks = [];
