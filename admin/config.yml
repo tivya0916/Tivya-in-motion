@@ -1,0 +1,84 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "About & Now Page"
+    files:
+      - name: "site"
+        label: "Site details"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { label: "Now page heading", name: "now_title", widget: "string" }
+          - { label: "What I'm up to", name: "now_text", widget: "text" }
+          - { label: "Last updated", name: "updated", widget: "string", hint: "Example: DEC 2026" }
+          - { label: "Public contact email (optional)", name: "contact_email", widget: "string", required: false }
+          - label: "Design settings"
+            name: "design"
+            widget: "object"
+            fields:
+              - { label: "Page background colour (hex)", name: "background", widget: "string", hint: "Example: #DDEBFA" }
+              - { label: "Main text colour (hex)", name: "ink", widget: "string", hint: "Example: #173D69" }
+              - { label: "Accent colour (hex)", name: "accent", widget: "string", hint: "Example: #315A83" }
+              - { label: "Highlight colour (hex)", name: "highlight", widget: "string", hint: "Example: #F4C95D" }
+              - { label: "Display font", name: "display_font", widget: "select", options: ["Space Grotesk", "DM Sans", "Playfair Display", "Fraunces"] }
+              - { label: "Body font", name: "body_font", widget: "select", options: ["DM Sans", "Space Grotesk", "Georgia", "Arial"] }
+
+  - name: "projects"
+    label: "STEM Projects"
+    files:
+      - name: "projects"
+        label: "Project archive"
+        file: "content/projects.json"
+        format: "json"
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Project title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Category / status", name: "category", widget: "string", hint: "Example: ELECTRONICS / IN PROGRESS" }
+              - { label: "Project photo (optional)", name: "image", widget: "image", required: false }
+
+  - name: "journal"
+    label: "Learning Journal"
+    files:
+      - name: "journal"
+        label: "Learning entries"
+        file: "content/journal.json"
+        format: "json"
+        fields:
+          - label: "Entries"
+            name: "entries"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Date / label", name: "date", widget: "string", hint: "Example: 08 DEC 2026" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "What I learned", name: "description", widget: "text" }
+              - { label: "Status", name: "status", widget: "string", hint: "Example: LEARNING, DONE, EXPLORING" }
+
+  - name: "thoughts"
+    label: "Random Thoughts"
+    files:
+      - name: "thoughts"
+        label: "Thought collection"
+        file: "content/thoughts.json"
+        format: "json"
+        fields:
+          - label: "Thoughts"
+            name: "thoughts"
+            widget: "list"
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Thought", name: "text", widget: "text" }
+              - { label: "Little label", name: "note", widget: "string", hint: "Example: NOTE TO SELF" }
