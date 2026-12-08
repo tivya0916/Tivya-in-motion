@@ -277,3 +277,10 @@ a.project-card:hover {
 .leadership-tile-open b { font-size:16px; margin-left:8px; }
 .leadership-tile-arrow { position:absolute; right:22px; top:18px; font-size:24px; }
 @media(max-width:760px) { .leadership-preview-tile { grid-template-columns:1fr; gap:20px; padding:16px; } .leadership-tile-art { min-height:155px; } .leadership-tile-copy { padding:4px 6px 12px; } }
+
+/* Keep the Leadership Experiences tile consistent with Experiment Zone cards. */
+.leadership-project-card { text-decoration:none; color:inherit; cursor:pointer; }
+.leadership-project-card:hover { transform:translateY(-4px); }
+.leadership-project-card .project-illustration { height:105px; }
+.leadership-project-card .project-open { margin-top:1rem; }
+.leadership-preview-section,.leadership-preview-tile,.leadership-tile-art,.leadership-tile-copy,.leadership-tile-kicker,.leadership-tile-open,.leadership-tile-arrow { }
