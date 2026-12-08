@@ -22,6 +22,9 @@ content:
           - name: status
             label: Status
             type: string
+          - name: image
+            label: Image
+            type: image
             
   - name: achievements
     label: Achievements
@@ -48,4 +51,7 @@ content:
           - name: description
             label: Description
             type: text
+          - name: image
+            label: Image
+            type: image
 
