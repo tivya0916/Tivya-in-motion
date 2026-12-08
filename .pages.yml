@@ -114,3 +114,25 @@ content:
           - name: image
             label: Image
             type: image
+  - name: experiences
+    label: Leadership Experiences
+    type: file
+    path: content/experiences.json
+    fields:
+      - name: experiences
+        label: Leadership Experiences
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date / period
+            type: string
+          - name: title
+            label: Experience title
+            type: string
+          - name: type
+            label: Category
+            type: string
+          - name: description
+            label: Description
+            type: text
