@@ -78,11 +78,11 @@ function renderExperiences(items = []) {
 async function loadSite() {
   try {
     const [projects, journal, thoughts, site, experiences] = await Promise.all([
-      loadJSON('/content/projects.json'),
-      loadJSON('/content/journal.json'),
-      loadJSON('/content/thoughts.json'),
-      loadJSON('/content/site.json'),
-      loadJSON('/content/experiences.json')
+      loadJSON('./content/projects.json'),
+      loadJSON('./content/journal.json'),
+      loadJSON('./content/thoughts.json'),
+      loadJSON('./content/site.json'),
+      loadJSON('./content/experiences.json')
     ]);
     renderProjects(projects.projects);
     renderJournal(journal.entries);
