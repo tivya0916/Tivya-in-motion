@@ -5,8 +5,8 @@ const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 
 function mediaURL(path) {
   if (!path) return '';
-  if (/^(https?:)?\\/\\//i.test(path) || path.startsWith('data:')) return path;
-  const cleanPath = String(path).replace(/^\\.\\//, '').replace(/^\\/+/, '');
+  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:')) return path;
+  const cleanPath = String(path).replace(/^\.\//, '').replace(/^\/+/, '');
   const firstPathPart = window.location.pathname.split('/').filter(Boolean)[0] || '';
   const projectBase = firstPathPart ? `/${firstPathPart}/` : '/';
   if (firstPathPart && cleanPath.startsWith(`${firstPathPart}/`)) return `/${cleanPath}`;
