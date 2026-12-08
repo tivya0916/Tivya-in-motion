@@ -13,6 +13,18 @@ const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 
+// Convert uploaded-media paths to work on GitHub Pages project sites
+// (for example /Tivya-in-motion/) as well as on a custom domain.
+function mediaURL(path) {
+  if (!path) return '';
+  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:')) return path;
+  const cleanPath = String(path).replace(/^\.\//, '').replace(/^\/+/, '');
+  const firstPathPart = window.location.pathname.split('/').filter(Boolean)[0] || '';
+  const projectBase = firstPathPart ? `/${firstPathPart}/` : '/';
+  if (firstPathPart && cleanPath.startsWith(`${firstPathPart}/`)) return `/${cleanPath}`;
+  return `${projectBase}${cleanPath}`;
+}
+
 async function loadJSON(path) {
   const response = await fetch(path, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Could not load ${path}`);
@@ -28,7 +40,7 @@ function renderProjects(items = []) {
   grid.innerHTML = items.map((item, index) => `
     <article class="project-card ${['project-blue','project-yellow','project-pink'][index % 3]}">
       <div class="project-top"><span>PROJECT ${String(index + 1).padStart(3, '0')}</span><span class="project-icon">✳</span></div>
-      ${item.image ? `<img class="project-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}">` : '<div class="project-illustration">✳</div>'}
+      ${item.image ? `<img class="project-image" src="${escapeHTML(mediaURL(item.image))}" alt="${escapeHTML(item.title)}">` : '<div class="project-illustration">✳</div>'}
       <h3>${escapeHTML(item.title)}</h3>
       <p class="project-description">${escapeHTML(item.description)}</p>
       <span class="tag">${escapeHTML(item.category || 'PROJECT')}</span>
@@ -44,7 +56,7 @@ function renderJournal(items = []) {
   list.innerHTML = items.map((item, index) => `
     <article class="log-entry">
       <span class="log-date">${escapeHTML(item.date || `NOTE ${index + 1}`)}</span>
-      <div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></div>
+      <div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${item.image ? `<img class="journal-image" src="${escapeHTML(mediaURL(item.image))}" alt="${escapeHTML(item.title)}">` : ''}</div>
       <span class="log-state">${escapeHTML(item.status || 'LEARNING')}</span>
     </article>`).join('');
 }
