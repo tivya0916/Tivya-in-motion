@@ -35,6 +35,23 @@ function renderProjects(items = []) {
     </article>`).join('');
 }
 
+function renderAchievements(items = []) {
+  const grid = document.getElementById('achievement-grid');
+  if (!grid) return;
+  if (!items.length) {
+    grid.innerHTML = '<p class="loading-message">No achievements added yet. This space is waiting for your milestones!</p>';
+    return;
+  }
+  grid.innerHTML = items.map((item, index) => `
+    <article class="achievement-card ${['achievement-blue','achievement-yellow','achievement-pink'][index % 3]}">
+      <div class="achievement-top"><span>MILESTONE ${String(index + 1).padStart(3, '0')}</span><span>✦</span></div>
+      ${item.image ? `<img class="achievement-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title || 'Achievement image')}" loading="lazy">` : '<div class="achievement-illustration">✦</div>'}
+      <div class="achievement-meta">${escapeHTML(item.date || '')}${item.organization ? ` · ${escapeHTML(item.organization)}` : ''}</div>
+      <h3>${escapeHTML(item.title || 'Achievement')}</h3>
+      <p>${escapeHTML(item.description || '')}</p>
+    </article>`).join('');
+}
+
 function renderJournal(items = []) {
   const list = document.getElementById('journal-list');
   if (!items.length) {
@@ -61,15 +78,17 @@ function renderThoughts(items = []) {
 
 async function loadSite() {
   try {
-    const [projects, journal, thoughts, site] = await Promise.all([
+    const [projects, journal, thoughts, site, achievements] = await Promise.all([
       loadJSON('/content/projects.json'),
       loadJSON('/content/journal.json'),
       loadJSON('/content/thoughts.json'),
-      loadJSON('/content/site.json')
+      loadJSON('/content/site.json'),
+      loadJSON('/content/achievements.json')
     ]);
     renderProjects(projects.projects);
     renderJournal(journal.entries);
     renderThoughts(thoughts.thoughts);
+    renderAchievements(achievements.entries);
 
     if (site.now_title) document.getElementById('now-title').textContent = site.now_title;
     if (site.now_text) document.getElementById('now-text').textContent = site.now_text;
