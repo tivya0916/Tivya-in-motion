@@ -1,20 +1,10 @@
 {
   "projects": [
     {
-      "slug": "arduino-experiments",
-      "entries": []
+      "slug": "arduino-experiments"
     },
     {
-      "slug": "mechanical-things",
-      "entries": []
-    },
-    {
-      "slug": "better-world-ideas",
-      "entries": []
-    },
-    {
-      "slug": "other-projects",
-      "entries": []
+      "slug": "other-projects"
     }
   ]
 }
