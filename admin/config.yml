@@ -2,8 +2,10 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
+# Keep uploads in the repository's existing uploads folder.
+# Use a relative public path so images work on GitHub Pages project sites.
+media_folder: "uploads"
+public_folder: "uploads"
 
 publish_mode: simple
 
