@@ -1,10 +1,45 @@
 {
   "experiences": [
     {
-      "date": "JAN \u2014 JUN 2024",
+      "date": "JAN — JUN 2024",
       "title": "Kennedy-Lugar Youth Exchange and Study (YES) Program",
       "type": "INTERNATIONAL EXCHANGE",
-      "description": "A fully funded exchange experience in the United States. I experienced a different education system, connected with a new community and shared Malaysian culture \u2014 including a presentation about Malaysia at a high school in Marysville, California."
+      "description": "A fully funded exchange experience in the United States. I experienced a different education system, connected with a new community and shared Malaysian culture.",
+      "image": "/uploads/photo_6109695338135360031_y (1).jpg"
+    },
+    {
+      "date": "April 2024",
+      "title": "Cultural Presentation about Malaysia",
+      "type": "EXCHANGE PROGRAM",
+      "description": "During my exchange programme in the United States, I delivered a cultural presentation to an audience of approximately 150 Americans, sharing insights into Malaysian culture and traditions. I also prepared and introduced them to **kek batik**, a traditional Malaysian dessert. Beyond that, I had the opportunity to connect and exchange cultural perspectives with representatives from over 15 countries, including Pakistan, Germany, Spain, and many more.",
+      "image": "/uploads/photo_6109695338135360032_y (1).jpg"
+    },
+    {
+      "date": "June 2024",
+      "title": "Visit to Washington D.C",
+      "type": "EXCHANGE PROGRAM",
+      "description": "During the programme, I also visited Washington, D.C., where I explored significant historical and national landmarks, including the Lincoln Memorial and other memorial sites. It was a valuable opportunity to learn more about American history, culture, and the country's national heritage.",
+      "image": "/uploads/photo_6109695338135360029_y (1).jpg"
+    },
+    {
+      "date": "April 2024",
+      "title": "Visit to San Francisco ",
+      "type": "Exchange Program",
+      "description": "I also travelled to San Francisco with fellow exchange students from Germany, Spain, Kyrgyzstan, Palestine, and other countries. We explored the city's famous attractions, experienced its local culture, and created memories together while learning more about one another's backgrounds and perspectives.",
+      "image": "/uploads/photo_6109695338135360041_y.jpg"
+    },
+    {
+      "date": "July 2026",
+      "title": "Visit to Triga puspati nuclear research reactor",
+      "type": "Exploring",
+      "description": "TRIGA PUSPATI Research Reactor Visit, Bangi\n\n- Explored nuclear reactor operations, radiation applications, and nuclear technology in scientific research.",
+      "image": "/uploads/photo_6107443538321678319_y-1.jpg"
+    },
+    {
+      "date": "2025-2026",
+      "title": "President of STEM CLUB KTESI",
+      "type": "Leadership",
+      "description": "President, STEM Club\n\n- Led a 50-member student club and organised various STEM-related activities and hands-on learning programmes."
     }
   ]
 }
