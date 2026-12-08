@@ -22,3 +22,30 @@ content:
           - name: status
             label: Status
             type: string
+            
+  - name: achievements
+    label: Achievements
+    type: file
+    path: content/achievements.json
+    fields:
+      - name: entries
+        label: My Achievements
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Year
+            type: string
+          - name: title
+            label: Achievement
+            type: string
+          - name: organization
+            label: Organization
+            type: string
+          - name: category
+            label: Category
+            type: string
+          - name: description
+            label: Description
+            type: text
+
